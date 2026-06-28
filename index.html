@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mrs.B Inventory</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4a3426" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="beige">
+  <header>Mrs.B Inventory</header>
+
+  <main>
+    <section id="page-add" class="page active">
+      <h2>상품 등록</h2>
+      <label>대분류</label><select id="addMain"></select>
+      <label>중분류</label><select id="addSub"></select>
+      <label>상품명 *</label><input id="addName" placeholder="상품명" />
+      <label>구매국가</label><input id="addCountry" placeholder="USA" />
+      <label>구매처</label><input id="addShop" placeholder="Flea Market" />
+      <label>현지 매입가</label><input id="addLocalPrice" type="number" inputmode="decimal" />
+      <label>통화</label>
+      <select id="addCurrency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="JPY">JPY</option></select>
+      <label>판매가(KRW)</label><input id="addSalePrice" type="number" inputmode="numeric" />
+      <label>사진 최대 5장</label><input id="addPhotos" type="file" accept="image/*" multiple />
+      <label>메모 / 스토리</label><textarea id="addNote"></textarea>
+      <button id="addBtn" class="btn">등록</button>
+    </section>
+
+    <section id="page-gallery" class="page">
+      <input id="searchInput" placeholder="상품명 / SKU / 국가 / 구매처 검색" />
+      <div id="gallery" class="gallery"></div>
+      <p id="emptyGallery" class="muted hidden">등록된 상품이 없습니다.</p>
+    </section>
+
+    <section id="page-list" class="page">
+      <h2>목록</h2>
+      <div id="list"></div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <h2>설정</h2>
+      <div class="panel">
+        <h3>테마</h3>
+        <select id="themeSelect"><option value="light">라이트</option><option value="dark">다크</option><option value="beige">베이지</option></select>
+      </div>
+      <div class="panel">
+        <h3>환율</h3>
+        <label>USD → KRW</label><input id="rateUSD" type="number" />
+        <label>EUR → KRW</label><input id="rateEUR" type="number" />
+        <label>JPY → KRW</label><input id="rateJPY" type="number" />
+      </div>
+      <div class="panel"><label><input id="showSold" type="checkbox" /> 판매완료 상품도 보기</label></div>
+      <button id="saveSettingsBtn" class="btn">설정 저장</button>
+
+      <div class="panel">
+        <h3>대분류 관리</h3>
+        <div id="mainCats"></div>
+        <input id="newMainCode" placeholder="코드 예: A" />
+        <input id="newMainName" placeholder="이름 예: 앤틱" />
+        <button id="addMainCatBtn" class="btn subtle">대분류 추가</button>
+      </div>
+
+      <div class="panel">
+        <h3>중분류 관리</h3>
+        <div id="subCats"></div>
+        <input id="newSubCode" placeholder="코드 예: TS" />
+        <input id="newSubName" placeholder="이름 예: 찻잔/소서" />
+        <button id="addSubCatBtn" class="btn subtle">중분류 추가</button>
+      </div>
+
+      <div class="panel">
+        <h3>대분류 ↔ 중분류 연결</h3>
+        <div id="mappingArea"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal">
+    <div class="modal-card">
+      <button id="closeDetail" class="small-btn">닫기</button>
+      <h2 id="detailTitle"></h2>
+      <p id="detailSku" class="muted"></p>
+      <div id="soldBadge" class="badge hidden">판매완료</div>
+      <img id="detailMainPhoto" class="main-photo" />
+      <div id="detailThumbs" class="thumbs"></div>
+      <label>사진 추가</label><input id="editPhotos" type="file" accept="image/*" multiple />
+      <label>상품명</label><input id="editName" />
+      <label>구매국가</label><input id="editCountry" />
+      <label>구매처</label><input id="editShop" />
+      <label>현지 매입가</label><input id="editLocalPrice" type="number" />
+      <label>통화</label><select id="editCurrency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="JPY">JPY</option></select>
+      <label>판매가(KRW)</label><input id="editSalePrice" type="number" />
+      <label>메모</label><textarea id="editNote"></textarea>
+      <label><input id="editSold" type="checkbox" /> 판매완료</label>
+      <p id="editProfit" class="summary"></p>
+      <button id="saveItemBtn" class="btn">수정 저장</button>
+      <button id="deleteItemBtn" class="btn subtle">삭제</button>
+    </div>
+  </div>
+
+  <nav>
+    <button data-page="page-add" class="active">등록</button>
+    <button data-page="page-gallery">갤러리</button>
+    <button data-page="page-list">목록</button>
+    <button data-page="page-settings">설정</button>
+  </nav>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
